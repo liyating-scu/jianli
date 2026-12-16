@@ -1,0 +1,89 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>body{margin:12px}table{max-width:100%;width:min(800px,100%);box-sizing:border-box}img{max-width:100%;height:auto}td{overflow-wrap:anywhere}a:focus-visible{outline:2px solid #222} .portfolio-return{display:block;max-width:800px;margin:0 auto 12px;color:#333;font:14px/1.6 system-ui} @media(max-width:600px){td,td[style],td span{font-size:15px!important}td{padding:6px}}</style>
+<title>留言</title>
+<style type="text/css">
+a:link {
+    color: #000808;
+    text-decoration: none;
+}
+a:visited {
+    text-decoration: none;
+    color: #000808;
+}
+a:hover {
+    text-decoration: none;
+}
+a:active {
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body bgcolor="#EEF8FF"><a class="portfolio-return" href="../index.html#site" target="_top">← 返回李雅婷作品集</a>
+<table width="800" border="1" align="center">
+  <tbody>
+    <tr>
+      <td colspan="5" bgcolor="#F3E0BF"><img src="标题图片.jpg" width="120" height="76" alt=""/></td>
+    </tr>
+    <tr>
+      <td colspan="5"><img src="标题图片2.webp" alt="" width="800"/></td>
+    </tr>
+    <tr>
+      <td bgcolor="#DC7B77"><a href="index.html">&nbsp;首页</a></td>
+      <td bgcolor="#DC7B77">&nbsp;<a href="youlai.html">由来</a></td>
+      <td bgcolor="#DC7B77"><a href="guonei.html">&nbsp;演变（国内）</a></td>
+      <td bgcolor="#DC7B77">&nbsp;<a href="guowai.html">演变（国外）</a></td>
+      <td bgcolor="#DC7B77">&nbsp;<a href="liuyan.html">留言</a></td>
+    </tr>
+    <tr>
+      <td colspan="5" contenteditable="true"><p>&nbsp;欢迎大家评论留言~</p>
+<p>&nbsp;</p></td>
+    </tr>
+    <tr>
+      <td colspan="5">&nbsp;<a href="MAX,Chromeo - Checklist (feat. Chromeo).mp3">分享一首歌曲~点击播放</a></td>
+    </tr>
+  </tbody>
+</table>
+	<script>
+// 获取所有可编辑的单元格
+let editableCells = document.querySelectorAll('[contenteditable="true"]');
+
+// 保存函数：把所有可编辑单元格的内容存到 localStorage
+function saveAllComments() {
+    let commentsData = [];
+    editableCells.forEach((cell, index) => {
+        commentsData.push({
+            id: index,
+            content: cell.innerText
+        });
+    });
+    localStorage.setItem('userComments', JSON.stringify(commentsData));
+    console.log('已保存到本地');
+}
+
+// 加载函数：从 localStorage 读取并恢复内容
+function loadAllComments() {
+    let savedData = localStorage.getItem('userComments');
+    if (savedData) {
+        let commentsData = JSON.parse(savedData);
+        commentsData.forEach((item) => {
+            if (editableCells[item.id]) {
+                editableCells[item.id].innerText = item.content;
+            }
+        });
+        console.log('已加载保存的内容');
+    }
+}
+
+// 为每个可编辑单元格添加失去焦点事件（编辑完自动保存）
+editableCells.forEach((cell) => {
+    cell.addEventListener('blur', saveAllComments);
+});
+
+// 页面加载时，自动恢复上次保存的内容
+window.addEventListener('load', loadAllComments);
+</script>
+</body>
+</html>
